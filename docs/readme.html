@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Formant 8000 - MEA8000 formant synthesizer for NVDA</title>
+<style>
+body { font-family: sans-serif; max-width: 46em; margin: 2em auto; line-height: 1.5; }
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.15em; margin-top: 1.6em; }
+code { background: #f2f2f2; padding: 0 .2em; }
+.sub { color: #555; margin-top: -.6em; }
+.note { border-left: 4px solid #999; padding-left: .8em; color: #333; }
+</style>
+</head>
+<body>
+
+<h1>Formant 8000</h1>
+
+<p class="sub">A Philips / Mullard MEA8000 formant synthesizer for NVDA</p>
+
+<p>An NVDA speech synthesizer that models the Philips / Mullard MEA&nbsp;8000,
+a formant voice chip from 1981. It is a pure Python emulation of the chip,
+driven by a text-to-phoneme front end built on the CMU pronouncing
+dictionary.</p>
+
+<h2>History</h2>
+
+<p>The MEA&nbsp;8000 is a 24-pin N-MOS voice synthesizer designed by Philips
+and sold under the Mullard and Signetics names. Mullard's development-sample
+data sheet is dated <strong>December 1981</strong>; Philips published a
+technical booklet on the chip's principles and interfacing in
+<strong>1983</strong>, the year it went on sale, and the Signetics data sheet
+follows in <strong>1985</strong>.</p>
+
+<p>It was used in Philips' own talking machines, in the French Thomson TO8
+home computer, where it served as the speech encoder, and in the French
+TMPI speech extensions for Thomson, Amstrad and Oric computers. From 1983
+engineers at the Budapest University of Technology built the
+<strong>Scriptovox</strong>, <strong>Multivox</strong> and
+<strong>Pcrobot</strong> systems around it.</p>
+
+<p>The chip is not a word player like the TMS&nbsp;5220 or the Digitalker: it
+has no memory of its own. A host processor sends it an initial pitch and then
+four-byte frames, and it synthesizes whatever those frames describe.</p>
+
+<h2>How the voice is made</h2>
+
+<p>Each frame sets the frequency of three formants, the bandwidth of all four
+(the fourth formant is fixed at 3500&nbsp;Hz), an amplitude, a pitch slope of
+&minus;15 to +15&nbsp;Hz per 8&nbsp;ms or the noise source, and a duration of
+8, 16, 32 or 64&nbsp;ms. A sawtooth at the voice pitch, or white noise, is
+passed through four cascaded second-order resonators, and every parameter is
+interpolated linearly across the frame.</p>
+
+<p>This add-on compiles speech into those frames. Text is normalized
+(numbers, currency, abbreviations and symbols are spoken out), each word is
+looked up in the CMU pronouncing dictionary, and words the dictionary does
+not contain are read with letter-to-sound rules. The phoneme string becomes a
+list of segments - formant targets, bandwidths, amplitudes and pitch - which
+are packed into frames and played through the chip model.</p>
+
+<h2>Voices and settings</h2>
+
+<ul>
+<li><strong>Male</strong>, <strong>Female</strong> and
+<strong>Deep</strong>. The female voice raises the pitch and shifts
+the formants up; the deep voice lowers both.</li>
+<li><strong>Rate</strong> changes segment durations, <strong>Pitch</strong>
+the base frequency, <strong>Inflection</strong> the pitch fall across a
+phrase, and <strong>Volume</strong> the output level.</li>
+<li>A question mark at the end of an utterance raises the final pitch.</li>
+</ul>
+
+<h2>What it cannot do</h2>
+
+<ul>
+<li>The first formant stops at 1047&nbsp;Hz and the second starts at
+440&nbsp;Hz, because those are the chip's codes.</li>
+<li>Formant 3 has only eight values, and each bandwidth is one of four:
+726, 309, 125 or 50&nbsp;Hz.</li>
+<li>Sibilants are weak. <em>s</em> and <em>sh</em> need energy above
+4&nbsp;kHz, and the highest resonance available is 3500&nbsp;Hz, so they hiss
+lower than they should.</li>
+<li>A frame is either voiced or noise, never both, so voiced fricatives
+(<em>v</em>, <em>z</em>, <em>zh</em>) lose their buzz or their hiss.</li>
+<li>Pitch can only change by at most 15&nbsp;Hz per 8&nbsp;ms, so intonation
+is gentle.</li>
+</ul>
+
+<h2>Coverage</h2>
+
+<p>The dictionary holds 126,052 entries. On the text of <em>Pride and
+Prejudice</em> (130,206 word tokens after normalisation) 98.8% of tokens are
+found in it; the rest are proper names and archaic spellings and go through
+the letter-to-sound rules. Run against the dictionary itself on a random
+sample of 4,000 words, those rules reproduce the whole pronunciation exactly
+for about 19% of words, with a mean per-phoneme error rate of 0.28.</p>
+
+<h2 class="note">Not tested inside NVDA</h2>
+
+<p class="note">This add-on has not been run inside NVDA. The chip model, the
+phoneme compiler and the pronunciation front end are tested outside the
+screen reader, and the driver is written against NVDA's synthesizer API, but
+nobody has yet installed it and listened. Please treat it as a first
+build.</p>
+
+<h2>Installation</h2>
+
+<p>Open the <code>.nvda-addon</code> file with NVDA running, or use
+<em>NVDA menu &rarr; Tools &rarr; Add-on store &rarr; Install from
+file</em>. Then choose <em>Formant 8000</em> in the synthesizer dialog
+(<code>NVDA+control+s</code>).</p>
+
+<h2>Credits</h2>
+
+<p>See <code>NOTICE.txt</code> inside the add-on for the sources this work is
+built on: the Mullard data sheet, MAME's MEA&nbsp;8000 device, and the CMU
+pronouncing dictionary.</p>
+
+</body>
+</html>

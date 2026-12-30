@@ -1,0 +1,113 @@
+MEA8000 formant synthesizer for NVDA
+====================================
+
+This add-on is by Muhammed Musthafa R V Edappal, 2026, and is released under
+the GNU General Public License, version 2 or later.
+
+It stands on three sources, credited separately below.
+
+
+1. The chip: Mullard / Philips MEA 8000
+----------------------------------------
+
+The behaviour emulated here is that of the Philips MEA 8000 voice
+synthesizer, sold under the Mullard and Signetics names.
+
+  Mullard, "MEA 8000 voice synthesizer", development sample data,
+  DevNo. M4242, December 1981. The 24-pin package, the frame layout, the
+  frame durations, the pitch increment range, the noise selection and the
+  interface registers all come from this document.
+
+  Philips, "MEA8000 voice synthesizer: principles and interfacing",
+  Technical Publication 101, Philips/Elcoma, 1983.
+
+  Signetics, MEA 8000 data sheet, 1985.
+
+Philips and Mullard are the trademarks of their owners. Nothing here is
+endorsed by or affiliated with them.
+
+
+2. The emulation: MAME
+----------------------
+
+The chip model in synthDrivers/mea8000/engine.py is a line-by-line port of
+MAME's MEA8000 device, including its quantization tables, filter structure
+and frame state machine.
+
+  src/devices/sound/mea8000.cpp
+  Copyright (C) Antoine Mine' 2006
+  license: BSD-3-Clause
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are
+  met:
+
+  * Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+
+  * Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from
+    this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+  IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+  PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+  NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+The frequency, bandwidth, amplitude and pitch tables in engine.py are the
+ones MAME uses for the chip's code words. MAME's own note that it was
+written from the device, not from a data sheet, applies here too: the tables
+are the decoder's best knowledge of the chip, not a Philips publication.
+
+
+3. The dictionary: CMUdict
+--------------------------
+
+data/cmudict.txt.gz holds the pronunciations of the CMU Pronouncing
+Dictionary (cmudict), repacked one byte per phoneme.
+
+  Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are
+  met:
+
+  1. Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer. The contents of
+     this file are deemed to be source code.
+
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+
+  THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY "AS IS" AND ANY
+  EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY NOR
+  ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+  PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+  NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+4. The rest
+-----------
+
+The phoneme inventory, the letter-to-sound rules, the text normalizer and
+the NVDA driver were written for this add-on. The formant targets are
+ordinary published measurements of adult male speech, quantized to the
+chip's tables.
